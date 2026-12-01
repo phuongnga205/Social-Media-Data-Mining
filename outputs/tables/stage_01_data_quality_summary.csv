@@ -1,0 +1,35 @@
+﻿category,metric,value,notes
+events,total_events_in_registry,36,Tổng số sự kiện trong sheet 36_Ground_Truth_Events
+events,events_complete_metadata,33,"Đủ kol_name, event_name, anchor_date"
+events,events_incomplete_metadata,3,Thiếu thông tin cần bổ sung trước khi cào đủ
+events,events_drama_complete,19,Số sự kiện Drama hoàn chỉnh
+events,events_positive_complete,14,Số sự kiện Positive hoàn chỉnh
+events,events_with_scraped_posts,0,Số sự kiện đã có dữ liệu bài đăng cào về
+events,events_ready_for_modeling,0,Đủ >=3 bài và >=30 bình luận NLP sạch
+links,unique_links_in_excel,173,Tổng link duy nhất từ các tab thành viên
+links,duplicate_links_in_excel,2,Số link bị lặp trong links.xlsx
+links,group_links_in_excel,2,Số link thuộc Facebook Group
+posts,posts_raw_rows,6,Tổng dòng đọc từ output_posts.csv
+posts,posts_dup_removed,0,Số bài trùng post_id bị loại
+posts,posts_clean_rows,6,Tổng bài duy nhất sau làm sạch
+posts,posts_mapped_to_event,0,Số bài ghép được event_id
+posts,posts_unmapped,6,Số bài chưa ghép được event_id (xem posts_unmapped.csv)
+posts,posts_reel_count,3,Tỷ lệ Reel: 50.0%
+posts,posts_missing_react_breakdown,3,Giữ nguyên NaN + cờ has_reaction_breakdown=0
+posts,posts_without_text,2,Bài chỉ có ảnh/video không có caption
+comments,comments_raw_rows,397,Tổng dòng đọc từ output_comments.csv
+comments,comments_dup_id_removed,0,Số bình luận trùng comment_id bị loại
+comments,comments_clean_rows,397,Tổng bình luận duy nhất
+comments,comments_mapped_to_event,0,Số bình luận thuộc sự kiện đã map
+comments,comments_unmapped,397,Số bình luận thuộc bài unmapped
+comments,comments_valid_for_nlp,327,Tỷ lệ giữ lại cho NLP: 82.4%
+comments,comments_valid_for_temporal,380,Tỷ lệ giữ lại cho chuỗi thời gian: 95.7%
+comments,comments_spam_seeding,17,Affiliate Shopee/seeding/link rác
+comments,comments_tag_only,11,Chỉ tag tên bạn bè không có nội dung
+comments,comments_emoji_only,15,"Chỉ có emoji (dùng cho Stage 2, loại ở BERTopic)"
+comments,comments_punctuation_only,20,Chỉ có dấu chấm / ký tự rác / rỗng
+comments,comments_exact_text_dup,0,Trùng nội dung y hệt cùng user hoặc spam >=3 lần
+comments,comments_near_dup,0,Trùng gần đúng (>= ngưỡng similarity) trong cùng bài
+comments,comments_orphan_reply,22,Reply cấp 2+ bị thiếu parent_comment_id
+qa,qa_error_count,3,Số lỗi mức ERROR cần nhóm xử lý
+qa,qa_warning_count,13,Số cảnh báo mức WARNING cần kiểm tra

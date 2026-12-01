@@ -1,0 +1,37 @@
+﻿event_id,kol_name,domain,event_type,is_crisis,anchor_date,assignee,metadata_status,n_links_in_excel,n_posts_scraped,n_reels,n_posts_with_react_breakdown,n_posts_in_60d_window,sum_post_reactions,sum_post_comments_reported,n_comments_scraped,n_comments_valid_nlp,n_comments_spam,n_unique_commenters,n_active_comment_days,first_comment_date,last_comment_date,ready_for_modeling
+EV_01_DRAMA,Nờ Ô Nô,F&B,Drama,1,2022-11-28,Thanh,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_02_DRAMA,Cô Au Chill Girl,F&B,Drama,1,2026-06-27,Thanh,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_03_DRAMA,Chè Chang Hi,F&B,Drama,1,2024-11-11,Thanh,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_04_DRAMA,Huy Forum,Giáo dục & Hướng nghiệp,Drama,1,2025-10-17,Thanh,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_05_DRAMA,Master Anh Đức,Giáo dục & Hướng nghiệp,Drama,1,2025-05-24,Thanh,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_06_DRAMA,Khá Tiếng Anh,Giáo dục & Hướng nghiệp,Drama,1,2025-11-12,Thanh,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_07_DRAMA,Ngân Collagen,Beauty & Skincare,Drama,1,2025-05-26,Luân,complete,7,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_08_DRAMA,Đoàn Di Băng,Beauty & Skincare,Drama,1,2025-05-20,Luân,complete,6,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_09_DRAMA,Mailisa,Beauty & Skincare,Drama,1,2025-11-13,Luân,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_10_DRAMA,Hoàng Hường,Beauty & Skincare,Drama,1,2025-10-03,Luân,complete,6,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_11_DRAMA,Trấn Thành,Giải trí & Showbiz,Drama,1,2023-03-21,Luân,complete,6,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_12_DRAMA,Hải Đăng Doo,Giải trí & Showbiz,Drama,1,2026-05-07,Luân,complete,6,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_13_DRAMA,Negav,Giải trí & Showbiz,Drama,1,2024-09-28,Luân,complete,7,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_14_DRAMA,Mẹ bé bắp,Gia đình & Mẹ và Bé,Drama,1,2025-02-24,Nga,complete,4,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_15_DRAMA,Melon Family,Gia đình & Mẹ và Bé,Drama,1,2026-11-18,Nga,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_16_DRAMA,Gia đình PTTC,Gia đình & Mẹ và Bé,Drama,1,2025-05-22,Nga,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_17_DRAMA,Phạm Minh Lộc (Zeros) (Cựu tuyển thủ LMHT / Streamer),Thể thao & Esports,Drama,1,2025-01-20,Nga,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_18_DRAMA,Hoàng Danh Ngọc (Cựu tuyển thủ U23 Việt Nam),Thể thao & Esports,Drama,1,2026-11-11,Nga,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_19_DRAMA,Nguyễn Trọng Đại (Cựu đội trưởng U20 Việt Nam),Thể thao & Esports,Drama,1,2026-11-11,Nga,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_20_NORMAL,Khoai Lang Thang,F&B,Positive,0,2025-11-29,Thanh,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_21_NORMAL,Vĩnh Thích Ăn Ngon,F&B,Positive,0,2025-11-29,Thanh,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_22_NORMAL,,Unknown,Positive,0,,Thanh,incomplete_metadata,0,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_23_NORMAL,Khánh Vy,Giáo dục & Hướng nghiệp,Positive,0,2023-08-22,Thanh,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_24_NORMAL,,Unknown,Positive,0,,Thanh,incomplete_metadata,0,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_25_NORMAL,,Unknown,Positive,0,,Thanh,incomplete_metadata,0,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_26_NORMAL,HannahOlala,Beauty & Skincare,Positive,0,2024-07-13,Luân,complete,4,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_27_NORMAL,Hiwon,Beauty & Skincare,Positive,0,2023-07-06,Luân,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_28_NORMAL,Sơn Tùng MTP,Giải trí & Showbiz,Positive,0,2024-06-08,Luân,complete,6,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_29_NORMAL,Phương Mỹ Chi,Giải trí & Showbiz,Positive,0,2025-07-27,Luân,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_30_NORMAL,HIEUTHUHAI,Giải trí & Showbiz,Positive,0,2024-09-14,Luân,complete,6,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_31_NORMAL,Gia đình Salim,Gia đình & Mẹ và Bé,Positive,0,2026-11-14,Nga,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_32_NORMAL,Gia đình Tùng Sơn - Trang Lou,Gia đình & Mẹ và Bé,Positive,0,2025-12-18,Nga,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_33_NORMAL,Chuyện Nhà Đậu,Gia đình & Mẹ và Bé,Positive,0,2025-03-31,Nga,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_34_NORMAL,Nguyễn Hoàng Đức (Tiền vệ ĐT Việt Nam),Thể thao & Esports,Positive,0,2025-12-26,Nga,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_35_NORMAL,Levi (Đội trưởng GAM Esports - LMHT),Thể thao & Esports,Positive,0,2025-11-18,Nga,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0
+EV_36_NORMAL,Crazyguy (Ngô Công Anh) (Tuyển thủ VALORANT Việt Nam),Thể thao & Esports,Positive,0,2026-11-27,Nga,complete,5,0,0,0,0,0,0,0,0,0,0,0,,,0

@@ -1,0 +1,8 @@
+﻿domain,n_events_total,n_events_complete,n_drama,n_positive,n_links_in_excel,n_posts_scraped,n_reels,n_comments_scraped,n_comments_valid_nlp,n_events_ready
+Beauty & Skincare,6,6,4,2,33,0,0,0,0,0
+F&B,5,5,3,2,25,0,0,0,0,0
+Gia đình & Mẹ và Bé,6,6,3,3,29,0,0,0,0,0
+Giáo dục & Hướng nghiệp,4,4,3,1,20,0,0,0,0,0
+Giải trí & Showbiz,6,6,3,3,36,0,0,0,0,0
+Thể thao & Esports,6,6,3,3,30,0,0,0,0,0
+Unknown,3,0,0,3,0,0,0,0,0,0

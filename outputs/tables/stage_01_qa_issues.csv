@@ -1,0 +1,19 @@
+﻿source,severity,entity_id,issue_type,detail
+links.xlsx::36_Ground_Truth_Events,ERROR,EV_22_NORMAL,incomplete_event_metadata,"Thiếu trường bắt buộc: kol_name, event_name, anchor_date (assignee=Thanh)."
+links.xlsx::36_Ground_Truth_Events,ERROR,EV_24_NORMAL,incomplete_event_metadata,"Thiếu trường bắt buộc: kol_name, event_name, anchor_date (assignee=Thanh)."
+links.xlsx::36_Ground_Truth_Events,ERROR,EV_25_NORMAL,incomplete_event_metadata,"Thiếu trường bắt buộc: kol_name, event_name, anchor_date (assignee=Thanh)."
+links.xlsx::36_Ground_Truth_Events,WARNING,Beauty & Skincare,domain_class_imbalance,Lĩnh vực 'Beauty & Skincare' hiện có 4 Drama / 2 Positive (mục tiêu cân bằng 3/3).
+links.xlsx::36_Ground_Truth_Events,WARNING,F&B,domain_class_imbalance,Lĩnh vực 'F&B' hiện có 3 Drama / 2 Positive (mục tiêu cân bằng 3/3).
+links.xlsx::36_Ground_Truth_Events,WARNING,Giáo dục & Hướng nghiệp,domain_class_imbalance,Lĩnh vực 'Giáo dục & Hướng nghiệp' hiện có 3 Drama / 1 Positive (mục tiêu cân bằng 3/3).
+links.xlsx::36_Ground_Truth_Events,WARNING,EV_26_NORMAL,window_date_mismatch,start_date gốc (2024-08-11) != anchor_date - 30 (2024-06-13); đã tự chuẩn hóa theo anchor_date.
+links.xlsx::36_Ground_Truth_Events,WARNING,EV_26_NORMAL,window_date_mismatch,end_date gốc (2024-10-10) != anchor_date + 30 (2024-08-12); đã tự chuẩn hóa theo anchor_date.
+links.xlsx::_Luan,WARNING,EV_26_NORMAL,duplicate_link_in_registry,URL trùng lặp trong danh sách link: https://www.facebook.com/share/p/194A6jT5BL (đã xuất hiện ở _Luan:row_45).
+links.xlsx::_Nga,WARNING,EV_14_DRAMA,duplicate_link_in_registry,URL trùng lặp trong danh sách link: https://www.facebook.com/namplusvn/posts/pfbid0awWwZzjQ3dRsS5bLFZwZ7LcubSuan4FbU2gZ2F9twGwCAHCvWLYgCee6KuJP9VLCl (đã xuất hiện ở _Nga:row_5).
+output_posts.csv,WARNING,1081941721557514,unmapped_post,"Không ghép được event_id cho post_id=1081941721557514 (target_entity='test', author='Cổ Trang')."
+output_posts.csv,WARNING,122282806592086152,unmapped_post,"Không ghép được event_id cho post_id=122282806592086152 (target_entity='test', author='Nhà thơ Binz')."
+output_posts.csv,WARNING,1454063150261112,unmapped_post,"Không ghép được event_id cho post_id=1454063150261112 (target_entity='test', author='Trang Phap')."
+output_posts.csv,WARNING,1793927818763668,unmapped_post,"Không ghép được event_id cho post_id=1793927818763668 (target_entity='test', author='Phương Anh Đào')."
+output_posts.csv,WARNING,1809841604484282,unmapped_post,"Không ghép được event_id cho post_id=1809841604484282 (target_entity='Bích Trâm - Linh Tý', author='YAN News')."
+output_posts.csv,WARNING,3835997156539178,unmapped_post,"Không ghép được event_id cho post_id=3835997156539178 (target_entity='test', author='Minh Ho')."
+links.xlsx::_Thanh,INFO,EV_03_DRAMA,facebook_group_link,Link bài viết thuộc Facebook Group (có thể hạn chế cào): https://www.facebook.com/groups/hanoiangingonnhat/posts/1641622803122043
+links.xlsx::_Thanh,INFO,EV_04_DRAMA,facebook_group_link,Link bài viết thuộc Facebook Group (có thể hạn chế cào): https://www.facebook.com/groups/LiemChinhKhoaHoc/posts/1608472260399600

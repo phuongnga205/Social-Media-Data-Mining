@@ -1,0 +1,94 @@
+# =====================================================================
+# IE403 - Celebrity Crisis Monitoring System - .gitignore
+# =====================================================================
+
+# ---------- Dữ liệu thô & dữ liệu trung gian (KHÔNG đẩy lên GitHub) ----------
+# Dữ liệu cào chứa thông tin cá nhân (tên, profile URL) -> chỉ chia sẻ qua Google Drive nhóm.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/interim/
+data/external/
+
+# File dữ liệu nặng ở bất kỳ đâu trong thư mục data/
+data/**/*.csv
+data/**/*.xlsx
+data/**/*.xls
+data/**/*.parquet
+data/**/*.json
+data/**/*.jsonl
+data/**/*.zip
+data/**/*.pkl
+
+# Ngoại lệ: file nhãn vàng (gold) do nhóm gán tay - nhỏ, cần version control
+!data/labeled/
+!data/labeled/*.csv
+!data/labeled/.gitkeep
+
+# File Excel/CSV tạm mở bằng Excel / LibreOffice
+~$*.xlsx
+~$*.xls
+.~lock.*#
+*.tmp
+
+# ---------- Mô hình & checkpoint ----------
+models/*
+!models/.gitkeep
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.joblib
+*.h5
+checkpoints/
+runs/
+lightning_logs/
+wandb/
+mlruns/
+hf_cache/
+.cache/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# ---------- Môi trường ảo & bí mật ----------
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+*.secret
+credentials*.json
+service_account*.json
+
+# ---------- IDE / OS ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Output tạm (giữ lại figures/tables chính thức) ----------
+outputs/tmp/
+outputs/**/*.log
+logs/
+*.log
