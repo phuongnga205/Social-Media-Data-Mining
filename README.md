@@ -1,140 +1,96 @@
-# Celebrity Crisis Monitoring System — Social Media Data Mining (IE403)
+# Hệ thống Giám sát Khủng hoảng Truyền thông KOL (IE403)
 
-Hệ thống tự động giám sát và định lượng rủi ro khủng hoảng truyền thông của KOL trên nền tảng Facebook (thị trường Việt Nam), kết hợp khai phá tương tác & động lực học thời gian bình luận, phân tích sắc thái + nhận diện mỉa mai tiếng Việt, mô hình hóa chủ đề khủng hoảng (BERTopic) và hồi quy định lượng chỉ số rủi ro `Score_Crisis ∈ [0, 1]`.
+Đồ án môn **Khai thác dữ liệu truyền thông xã hội (IE403)** — Nhóm 5 thành viên (**M1 – M5**).
 
-- **Môn học:** IE403 — Khai thác dữ liệu truyền thông xã hội
-- **Quy mô tập dữ liệu:** 36 sự kiện Ground Truth / 36 KOL thuộc 6 lĩnh vực (*F&B*, *Gia đình & Mẹ và Bé*, *Beauty & Skincare*, *Giáo dục & Hướng nghiệp*, *Giải trí & Showbiz*, *Thể thao & Esports*), cân bằng giữa sự kiện **Drama** và **Positive** trong cửa sổ 60 ngày ($T-30$ đến $T+30$).
-- **Nhóm thực hiện:** 5 thành viên (**M1 – M5**) | **Lộ trình:** 14 ngày (01/12 – 14/12).
-
----
-
-## 1. Tài liệu dự án (Đọc theo thứ tự)
-
-| Tài liệu | Nội dung |
-| :--- | :--- |
-| [`docs/00_PIPELINE_AUDIT.md`](docs/00_PIPELINE_AUDIT.md) | Kiểm toán kỹ thuật đề cương ban đầu so với dữ liệu cào thực tế và cơ sở chọn phương pháp. |
-| [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) | **Kế hoạch tổng thể đã chốt:** kiến trúc 6 Stage, Data Contract từng cột, lịch phân công song song 5 người / 14 ngày và Definition of Done. |
-| [`docs/STAGE_01_DATA_PREP.md`](docs/STAGE_01_DATA_PREP.md) | Hướng dẫn chạy, schema đầu vào/đầu ra và tiêu chí nghiệm thu **Stage 1**. |
+**Hệ thống này làm gì?**
+Đưa dữ liệu bài đăng và bình luận Facebook của **36 sự kiện KOL** thuộc 6 lĩnh vực (*F&B, Gia đình & Mẹ và Bé, Beauty & Skincare, Giáo dục & Hướng nghiệp, Giải trí & Showbiz, Thể thao & Esports*) vào pipeline gồm **5 bước (Stage 1 → 5)** → hệ thống tự động lọc rác, phân tích tương tác + thời gian + cảm xúc bình luận (có bắt mỉa mai) + gom chủ đề bị chỉ trích → xuất **Điểm Khủng hoảng (`Score_Crisis` từ 0 đến 1)** kèm **Biểu đồ & Tóm tắt sự vụ** để đưa vào Báo cáo cuối kỳ và Slide thuyết trình.
 
 ---
 
-## 2. Cấu trúc thư mục Repository
+## 1. Mới mở repo lần đầu? Đọc đúng 3 file này
+
+1. [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) — **Đọc đầu tiên:** Kế hoạch tổng thể 5 bước (mỗi người 1 Stage), file đầu vào/đầu ra và lịch chia việc 14 ngày.
+2. [`docs/STAGE_01_DATA_PREP.md`](docs/STAGE_01_DATA_PREP.md) — Hướng dẫn chạy **Stage 1** (dọn sạch dữ liệu & ghép nhãn sự kiện).
+3. [`docs/00_PIPELINE_AUDIT.md`](docs/00_PIPELINE_AUDIT.md) — Tóm tắt ngắn gọn lý do điều chỉnh so với đề cương cũ `Chủ đề.pdf` và danh sách lỗi cần sửa trong `links.xlsx`.
+
+---
+
+## 2. Cây thư mục dự án
 
 ```text
 Social-Media-Data-Mining/
-├── README.md                                  # Tổng quan dự án, cài đặt môi trường & quy ước Git
-├── requirements.txt                           # Danh sách thư viện Python cho toàn bộ pipeline
-├── .gitignore                                 # Chặn data/raw, data/processed, checkpoint mô hình, cache
-├── configs/
-│   ├── kol_aliases.csv                        # Ánh xạ tên gọi tắt / biến thể tên KOL
-│   ├── event_overrides.csv                    # Ghi đè metadata sự kiện (lĩnh vực, anchor_date...)
-│   └── post_event_overrides.csv               # Ghép thủ công post_id -> event_id (nếu cần)
+├── README.md                              # Bạn đang đọc file này
+├── requirements.txt                       # Danh sách thư viện Python cần cài
+├── .gitignore                             # Tự chặn dữ liệu nặng & dữ liệu thô khỏi GitHub
+├── configs/                               # Bảng sửa tên KOL viết tắt / ghép sự kiện thủ công
 ├── data/
-│   ├── raw/                                   # [Git-ignored] output_posts.csv, output_comments.csv, links.xlsx
-│   ├── processed/                             # [Git-ignored] Dữ liệu sạch & ma trận đặc trưng các Stage
-│   └── labeled/                               # Tập chuẩn vàng gold_comments.csv (500-600 câu, lưu Git)
-├── docs/
-│   ├── 00_PIPELINE_AUDIT.md                   # Rà soát & phản biện đề cương cũ vs. dữ liệu thực tế
-│   ├── MASTER_PLAN.md                         # Kế hoạch tổng thể, Data Contract & phân công 5 người
-│   ├── STAGE_01_DATA_PREP.md                  # Hướng dẫn triển khai Stage 1
-│   └── references/                            # Tài liệu gốc (Chu_de.pdf, Task_Tim_links.pdf)
-├── models/                                    # [Git-ignored] Checkpoint mô hình cục bộ
-├── notebooks/                                 # Notebook thử nghiệm / Colab inference
+│   ├── raw/                               # [Không đẩy Git] Bỏ output_posts.csv, output_comments.csv, links.xlsx vào đây
+│   ├── processed/                         # [Không đẩy Git] Dữ liệu sạch do Stage 1-4 sinh ra
+│   └── labeled/                           # File ~450 bình luận gán nhãn tay (gold_comments.csv)
+├── docs/                                  # Tài liệu kế hoạch & hướng dẫn từng Stage
 ├── outputs/
-│   ├── figures/                               # Biểu đồ 300 DPI đưa vào báo cáo & slide
-│   └── tables/                                # Bảng thống kê QA, kết quả CV, Ablation, Score_Crisis
-├── reports/                                   # Báo cáo cuối kỳ & Slide thuyết trình
+│   ├── figures/                           # Biểu đồ đẹp (PNG) đưa vào báo cáo & slide
+│   └── tables/                            # Bảng số liệu kết quả & báo cáo kiểm tra lỗi
+├── reports/                               # Báo cáo cuối kỳ & Slide thuyết trình
 └── src/
-    ├── common/
-    │   ├── paths.py                           # Đường dẫn & hằng số dùng chung toàn dự án
-    │   └── text_vi.py                         # Chuẩn hóa văn bản tiếng Việt (teencode, Unicode, emoji)
-    └── stage_01_clean_and_merge.py            # [Hoàn thiện] Stage 1: Làm sạch, khử trùng lặp, ghép sự kiện & QA
+    ├── common/                            # Hàm dùng chung (đường dẫn, làm sạch chữ tiếng Việt)
+    └── stage_01_clean_and_merge.py        # Code Stage 1 (đã hoàn thiện, chạy được ngay)
 ```
 
-> **Lưu ý bảo mật dữ liệu:** `data/raw/` và `data/processed/` chứa thông tin bình luận & URL tài khoản Facebook nên đã được loại trừ trong `.gitignore`. Toàn nhóm đồng bộ dữ liệu thô qua Google Drive nội bộ, **tuyệt đối không dùng `git add -f` với dữ liệu thô**.
+> **Lưu ý quan trọng:** Tuyệt đối **không đẩy dữ liệu thô** (`data/raw/`, `data/processed/`) lên GitHub (file `.gitignore` đã tự chặn sẵn). Dữ liệu thô gửi qua Google Drive chung của nhóm.
 
 ---
 
-## 3. Hướng dẫn cài đặt môi trường (Python 3.10+)
+## 3. Cài đặt môi trường & Chạy thử Stage 1 (3 phút)
 
-### Bước 1: Clone repository & tạo môi trường ảo
+### Bước 1: Tải repo & cài thư viện (yêu cầu Python 3.10+)
 ```bash
 git clone https://github.com/phuongnga205/Social-Media-Data-Mining.git
 cd Social-Media-Data-Mining
 
-python3.10 -m venv .venv
+python3 -m venv .venv
 # macOS / Linux:
 source .venv/bin/activate
 # Windows (PowerShell):
 # .\.venv\Scripts\Activate.ps1
-```
 
-### Bước 2: Cài đặt thư viện
-```bash
-python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
+*(Nếu chỉ chạy nhanh Stage 1 và Stage 2 trên máy không có GPU, chỉ cần: `pip install pandas numpy openpyxl scipy scikit-learn matplotlib seaborn`.)*
 
-> *Mẹo cho máy không có GPU:* Nếu máy cá nhân chỉ chạy Stage 1, 2, 5, 6 (không chạy Transformer/BERTopic cục bộ), có thể cài nhanh nhóm cốt lõi trước:
-> ```bash
-> pip install pandas numpy openpyxl scipy scikit-learn matplotlib seaborn pyyaml tqdm pytest
-> ```
-> Riêng Stage 3 (ViSoBERT/PhoBERT) và Stage 4 (BERTopic) hỗ trợ chạy trực tiếp trên Google Colab T4 miễn phí rồi kéo file CSV kết quả về `data/processed/`.
-
----
-
-## 4. Chạy nhanh Stage 1
-
-1. Đặt các file dữ liệu đầu vào vào `data/raw/`:
-   - `data/raw/links.xlsx` (hoặc `data/raw/links (1).xlsx`)
-   - `data/raw/output_posts.csv`
-   - `data/raw/output_comments.csv`
-2. Thực thi Stage 1:
-   ```bash
-   python3 src/stage_01_clean_and_merge.py
-   ```
-3. Kiểm tra kết quả:
-   - Dữ liệu sạch: `data/processed/events_master.csv`, `posts_clean.csv`, `comments_clean.csv`
-   - Báo cáo chất lượng dữ liệu: `outputs/tables/stage_01_data_quality_summary.csv`, `stage_01_event_coverage.csv`, `stage_01_qa_issues.csv`
-
-Xem chi tiết hướng dẫn và các tham số nâng cao tại [`docs/STAGE_01_DATA_PREP.md`](docs/STAGE_01_DATA_PREP.md).
-
----
-
-## 5. Quy ước Git cho 5 thành viên (Tránh Merge Conflict)
-
-### Quy tắc đặt tên nhánh (Branch Naming Convention)
-Sử dụng định dạng `<type>/<scope>-<member>`, **không commit trực tiếp lên `main`**:
-
-| Thành viên | Vai trò | Nhánh phát triển chính |
-| :---: | :--- | :--- |
-| **M1** | Tech Lead & Data Prep (Stage 1) | `feat/stage-01-data-prep-m1` |
-| **M2** | Social & Temporal Features (Stage 2) | `feat/stage-02-social-temporal-m2` |
-| **M3** | NLP Sentiment & Sarcasm (Stage 3) | `feat/stage-03-sentiment-nlp-m3` |
-| **M4** | BERTopic & Crisis Scoring (Stage 4–5) | `feat/stage-04-topic-m4`, `feat/stage-05-modeling-m4` |
-| **M5** | Visualization, LLM Brief & Report (Stage 6) | `feat/stage-06-viz-report-m5` |
-
-Các nhánh phụ trợ hợp lệ: `fix/<mo-ta>-<mX>`, `docs/<mo-ta>-<mX>`, `chore/<mo-ta>-<mX>`.
-
-### Quy trình làm việc hằng ngày
+### Bước 2: Bỏ dữ liệu vào `data/raw/` và chạy Stage 1
+Copy `links.xlsx`, `output_posts.csv`, `output_comments.csv` vào `data/raw/`, sau đó chạy:
 ```bash
-# 1. Đồng bộ nhánh main mới nhất trước khi bắt đầu ngày làm việc
-git checkout main
-git pull origin main
-
-# 2. Tạo hoặc chuyển sang nhánh tính năng của mình và rebase/merge từ main
-git checkout -b feat/stage-02-social-temporal-m2   # lần đầu
-# hoặc: git checkout feat/stage-02-social-temporal-m2 && git merge main
-
-# 3. Commit theo chuẩn Conventional Commits (nhỏ, rõ ràng)
-git add src/stage_02_social_temporal_features.py docs/STAGE_02_SOCIAL_TEMPORAL.md
-git commit -m "feat(stage-02): add comment burstiness and thread controversy features"
-
-# 4. Đẩy nhánh lên GitHub và tạo Pull Request -> gán M1 review & merge
-git push -u origin feat/stage-02-social-temporal-m2
+python3 src/stage_01_clean_and_merge.py
 ```
+Kết quả sạch sẽ xuất ra `data/processed/` và bảng báo cáo lỗi nằm trong `outputs/tables/stage_01_data_quality_summary.csv`.
 
-### Quy tắc chống xung đột (Zero-Conflict Rules)
-- **Mỗi Stage là 1 file script riêng** (`src/stage_01_*.py` đến `src/stage_06_*.py`) và **1 file tài liệu riêng** (`docs/STAGE_01_*.md` đến `docs/STAGE_06_*.md`) — thành viên chỉ sửa file thuộc Stage mình phụ trách.
-- Mọi thay đổi trên `src/common/` hoặc `configs/` phải thông báo nhóm và merge PR nhanh về `main` trước khi người khác kéo về.
-- Không commit file notebook chưa xóa output rác lớn; ưu tiên code chính thức dạng script `.py` chạy được từ terminal.
+---
+
+## 4. Cách 5 người dùng Git để không đè code của nhau
+
+Mỗi người làm trên **1 nhánh (branch) riêng** đúng theo Stage mình phụ trách, **không push thẳng lên `main`**:
+
+| Thành viên | Phụ trách | Tên nhánh Git |
+| :---: | :--- | :--- |
+| **M1** | Stage 1 — Dọn sạch & ghép dữ liệu | `stage-01-m1` |
+| **M2** | Stage 2 — Đếm tương tác & thời gian | `stage-02-m2` |
+| **M3** | Stage 3 — Đọc cảm xúc & mỉa mai | `stage-03-m3` |
+| **M4** | Stage 4 — Gom chủ đề & chấm điểm | `stage-04-m4` |
+| **M5** | Stage 5 — Biểu đồ, tóm tắt, báo cáo & slide | `stage-05-m5` |
+
+### 4 lệnh Git dùng hằng ngày
+```bash
+# 1. Lấy code mới nhất từ nhánh chính
+git checkout main && git pull origin main
+
+# 2. Tạo nhánh riêng (lần đầu) hoặc chuyển sang nhánh của mình
+git checkout -b stage-02-m2
+
+# 3. Lưu thay đổi sau khi code xong
+git add src/ docs/ outputs/
+git commit -m "Hoan thanh Stage 2"
+
+# 4. Đẩy lên GitHub rồi bấm tạo Pull Request để M1 gộp vào main
+git push -u origin stage-02-m2
+```

@@ -3,7 +3,7 @@
 # Python >= 3.10 | Cài đặt: pip install -r requirements.txt
 # =====================================================================
 
-# ---------- Core data (Stage 1-6) ----------
+# ---------- Core data (Stage 1-5) ----------
 pandas>=2.0,<3.0
 numpy>=1.24,<2.3
 openpyxl>=3.1            # đọc links.xlsx (Stage 1 có fallback stdlib nếu thiếu)
@@ -11,40 +11,40 @@ pyyaml>=6.0
 tqdm>=4.66
 python-dateutil>=2.8
 
-# ---------- Thống kê & học máy (Stage 2, 5) ----------
+# ---------- Thống kê & học máy (Stage 2, 4) ----------
 scipy>=1.10
 scikit-learn>=1.3
 statsmodels>=0.14
 joblib>=1.3
 
 # ---------- NLP tiếng Việt (Stage 3, 4) ----------
-underthesea>=6.8         # tách từ tiếng Việt cho TF-IDF / c-TF-IDF
+underthesea>=6.8         # tách từ tiếng Việt
 pyvi>=0.1.1              # tách từ dự phòng (nhẹ, offline)
-torch>=2.1               # cài bản CPU nếu không có GPU: xem README
+torch>=2.1               # cài bản CPU nếu không có GPU (hoặc chạy Colab)
 transformers>=4.40,<5.0  # PhoBERT / ViSoBERT
 sentencepiece>=0.1.99
 accelerate>=0.30
 datasets>=2.18
 
-# ---------- Topic modeling (Stage 4) ----------
+# ---------- Gom chủ đề (Stage 4) ----------
 bertopic>=0.16
 sentence-transformers>=2.7
 umap-learn>=0.5.5
 hdbscan>=0.8.33
 
-# ---------- Gán nhãn & đánh giá đồng thuận (Stage 3) ----------
+# ---------- Đánh giá đồng thuận gán nhãn (Stage 3) ----------
 krippendorff>=0.6
 
-# ---------- Trực quan hóa (Stage 1, 6) ----------
+# ---------- Trực quan hóa (Stage 5) ----------
 matplotlib>=3.7
 seaborn>=0.13
 plotly>=5.20
 kaleido==0.2.1           # xuất plotly ra PNG
 
-# ---------- LLM summary (Stage 6, tùy chọn có API key) ----------
+# ---------- Tóm tắt sự vụ bằng LLM (Stage 5, tùy chọn có API key) ----------
 google-genai>=0.3
 
-# ---------- Báo cáo & slide (Stage 6) ----------
+# ---------- Báo cáo & slide (Stage 5) ----------
 python-pptx>=0.6.23
 streamlit>=1.35          # dashboard demo (tùy chọn)
 
